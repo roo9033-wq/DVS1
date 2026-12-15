@@ -1,132 +1,316 @@
-<!DOCTYPE html>
-<html lang="en">
+
+<!doctype html>
+<html lang="en-NZ">
 <head>
-  <meta charset="UTF-8">
-  <title>DVS Simple Seasonal Settings – NZ</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    html, body { font-family: Arial, sans-serif; background: #f7fafc; margin: 0; padding: 0;}
-    .container { max-width: 430px; background: #fff; margin: 40px auto; border-radius: 14px; box-shadow: 0 4px 20px #2222; padding: 36px 22px 24px 22px;}
-    h1 { text-align: center; color: #1b375a;}
-    .season { text-align: center; font-size: 1.3em; margin: 12px 0 30px 0; color: #157d86;}
-    table { width: 100%; border-collapse: collapse; margin-bottom: 20px;}
-    th, td { padding: 12px 8px; text-align: center; }
-    th { background: #e6effa; color: #215080;}
-    tr:nth-child(even) { background: #f1f8fb; }
-    tr:nth-child(odd) { background: #fff; }
-    .instructions { background: #f9fafc; border: 1px solid #d5e2ef; border-radius: 8px; padding: 16px 12px; margin-top: 24px;}
-    .step { margin-bottom: 7px;}
-    @media (max-width: 600px) {
-      .container { max-width: 98vw; padding: 9vw 2vw;}
-      h1 { font-size: 1.1em;}
-      th, td { font-size: 0.98em;}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DVS Seasonal Settings Guide</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f5;color:#263746;font:15px/1.35 system-ui,sans-serif}
+.wrap{max-width:680px;margin:auto;padding:9px}
+.card{background:white;border-radius:15px;padding:12px;margin-bottom:9px;box-shadow:0 3px 12px #102f4910}
+h2{margin:0 0 8px;color:#102f49;font-size:18px}
+button{border:0;border-radius:10px;padding:10px;font-weight:750;font-size:13px;cursor:pointer}
+.seasons,.nav{display:flex;gap:7px}
+.seasons button{flex:1;background:#e8eef2;color:#17344b;padding:9px 5px}
+.seasons button.active,.nav button{background:#102f49;color:white}
+.note,.fine{color:#71808a;font-size:11px;margin:7px 0 0}
+.head{display:flex;justify-content:space-between;font-weight:750;color:#17344b;font-size:12px}
+.track{height:5px;background:#e5ebef;border-radius:8px;margin:7px 0 10px;overflow:hidden}
+.track span{display:block;height:100%;background:#1684b8;transition:width .3s}
+.tag{display:inline-block;background:#e8f1f6;color:#17415e;border-radius:20px;padding:3px 8px;font-size:10px;font-weight:800}
+.title{font-size:20px;margin:5px 0}
+.instruction{margin:0 0 7px;font-size:13px;line-height:1.35}
+.device{width:min(100%,350px);margin:8px auto;background:linear-gradient(145deg,#30343a,#090a0c 65%);border:5px solid #191c20;border-radius:25px;padding:13px 16px 11px;box-shadow:inset 0 1px 2px #ffffff35,0 6px 14px #0003}
+.screen{width:100%;max-width:245px;min-height:205px;margin:auto;background:#e8edf0;border:6px solid #090b0e;border-radius:8px;padding:9px;color:#101a25;box-shadow:inset 0 0 8px #87919a;font-family:Arial,sans-serif}
+.screen-title{font-size:17px;color:#152e7c;text-align:center;border-bottom:2px solid #26364b;padding-bottom:5px;margin-bottom:6px}
+.menu-line{font-size:17px;padding:2px 6px;line-height:1.3}
+.menu-line.selected{background:#172c8b;color:white}
+.adjust{padding:12px 8px;text-align:center}
+.adjust .gear{text-align:right;color:#182d82;font-size:20px}
+.bar{height:26px;background:#243c6e;margin:20px 4px 13px;position:relative;border:1px solid #17264d}
+.bar span{display:block;height:100%;background:#d44a2d;transition:width .3s}
+.value{font-size:23px}
+.adjust-note{font-size:11px;color:#394957;margin-top:9px;line-height:1.35}
+.home{padding:0 2px}
+.home-top{display:flex;justify-content:space-between;font-size:14px}
+.house{width:100%;height:115px;margin:0}
+.home-bottom{display:flex;align-items:center;gap:7px;font-size:13px}
+.humidity{font-size:21px;color:#178bc3}
+.settemp{margin-left:auto;border:2px solid #bd694c;color:#a4513c;border-radius:6px;padding:2px 6px;font-size:20px}
+.status{border-top:2px solid #333;text-align:center;font-size:13px;margin-top:5px;padding-top:3px}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;margin:12px auto 0;max-width:260px;min-height:72px}
+.key{width:57px;height:57px;border-radius:50%;background:linear-gradient(#555b63,#171a1f);border:2px solid #777d84;color:#f4f5f6;box-shadow:0 3px 5px #0008;font-size:16px;display:flex;align-items:center;justify-content:center;flex-direction:column;margin:auto}
+.key small{display:block;font-size:10px;line-height:1.1}
+.key.active{outline:4px solid #ff9a38;box-shadow:0 0 0 7px #ff9a3830,0 3px 5px #0008;animation:pulse 1.3s infinite}
+.rightkeys{display:flex;flex-direction:column;gap:5px;align-items:center}
+.rightkeys .key{width:52px;height:32px;border-radius:9px;font-size:17px}
+.rightkeys .key small{font-size:9px}
+@keyframes pulse{50%{outline-offset:6px}}
+.call{background:#fff2e8;padding:9px 11px;border-radius:10px;margin:8px 0;font-size:13px}
+.target{background:#eaf2f7;border-radius:10px;padding:9px 11px;font-weight:750;color:#17344b;font-size:13px}
+.nav{margin-top:9px}
+.nav button{flex:1;padding:10px}
+.nav button:disabled{opacity:.35}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px}
+.summary p{margin:2px 0;font-size:12px}
+@media(max-width:390px){
+ body{font-size:14px}
+ .wrap{padding:7px}
+ .card{padding:10px;margin-bottom:7px}
+ .device{max-width:315px;padding:10px 12px 8px}
+ .screen{min-height:185px;max-width:225px}
+ .house{height:105px}
+ .key{width:52px;height:52px}
+ .rightkeys .key{width:48px;height:29px}
+ .controls{min-height:64px;margin-top:9px}
+ .title{font-size:18px}
+}
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>DVS Simple Settings (NZ)</h1>
-    <div class="season" id="season"></div>
-    <table>
-      <tr>
-        <th>Fan Speed</th>
-        <th>Heat Recovery</th>
-        <th>Heat Retention</th>
-        <th>Humidity Sensitivity</th>
-        <th>Humidity Delay</th>
-        <th>Set Temp</th>
-      </tr>
-      <tr id="winterRow">
-        <td>3–4 bars</td>
-        <td>ON (7 bars)</td>
-        <td>OFF</td>
-        <td>High (Hi)</td>
-        <td>Instant</td>
-        <td>23°C</td>
-      </tr>
-      <tr id="summerRow">
-        <td>2–3 bars</td>
-        <td>OFF</td>
-        <td>OFF</td>
-        <td>Medium (Med)</td>
-        <td>10 min</td>
-        <td>19°C</td>
-      </tr>
-    </table>
-    <div class="instructions" id="instructions">
-      <!-- Steps will be inserted here -->
-    </div>
-  </div>
-  <script>
-    // Determine NZ season by browser date (Winter: June–Aug, Summer: Dec–Feb)
-    function getNZSeason() {
-      const now = new Date();
-      // UTC+12 for NZ (ignoring DST for simplicity; real logic could add 1hr in Sep-Apr)
-      let month = now.getUTCMonth() + 1; // 1–12
-      // Get real NZ month (browser timezone might not be NZ so approximate using UTC+12)
-      const hour = now.getUTCHours();
-      if (hour < 12) {
-        // If before midday UTC, NZ is already on next day, bump month if 31st
-        if (now.getUTCDate() === new Date(now.getUTCFullYear(), now.getUTCMonth()+1, 0).getDate()) {
-          month = (month % 12) + 1;
-        }
-      }
-      // NZ Summer: Dec–Feb; NZ Winter: Jun–Aug; Shoulder: Mar–May & Sep–Nov
-      if (month === 12 || month <= 2) return "Summer";
-      if (month >= 6 && month <= 8) return "Winter";
-      if (month >= 3 && month <= 5) return "Autumn";
-      return "Spring";
-    }
-    function updateUI() {
-      const season = getNZSeason();
-      const seasonDiv = document.getElementById('season');
-      const winterRow = document.getElementById('winterRow');
-      const summerRow = document.getElementById('summerRow');
-      const inst = document.getElementById('instructions');
-      if (season === "Winter") {
-        seasonDiv.textContent = "Current Season: ❄️ WINTER (June–August)";
-        winterRow.style.fontWeight = "bold";
-        summerRow.style.display = "none";
-        inst.innerHTML = `
-        <b>Quick Setup – WINTER</b><br>
-        <div class="step">1. Set <b>Fan Speed</b> to <b>3–4 bars</b>.</div>
-        <div class="step">2. In Menu, tap <b>Heat Recovery</b> → <b>ON</b> (all 7 bars).</div>
-        <div class="step">3. Tap <b>Heat Retention</b> → <b>OFF</b>.</div>
-        <div class="step">4. Tap <b>Humidity Sensitivity</b> → <b>High (Hi)</b>.</div>
-        <div class="step">5. Tap <b>Humidity Delay</b> → <b>Instant</b>.</div>
-        <div class="step">6. Tap <b>Set Temperature</b> → <b>23°C</b>.</div>
-        <div class="step">That's it! Helps eliminate condensation & keep windows clear.</div>
-        `;
-      } else if (season === "Summer") {
-        seasonDiv.textContent = "Current Season: ☀️ SUMMER (December–February)";
-        summerRow.style.fontWeight = "bold";
-        winterRow.style.display = "none";
-        inst.innerHTML = `
-        <b>Quick Setup – SUMMER</b><br>
-        <div class="step">1. Set <b>Fan Speed</b> to <b>2–3 bars</b>.</div>
-        <div class="step">2. In Menu, tap <b>Heat Recovery</b> → <b>OFF</b>.</div>
-        <div class="step">3. Tap <b>Heat Retention</b> → <b>OFF</b>.</div>
-        <div class="step">4. Tap <b>Humidity Sensitivity</b> → <b>Medium (Med)</b>.</div>
-        <div class="step">5. Tap <b>Humidity Delay</b> → <b>10 min</b>.</div>
-        <div class="step">6. Tap <b>Set Temperature</b> → <b>19°C</b>.</div>
-        <div class="step">That's it! Enjoy a cool, fresh home in summer.</div>
-        `;
-      } else {
-        seasonDiv.textContent = "Current Season: Shoulder (Spring/Autumn)";
-        winterRow.style.display = "";
-        summerRow.style.display = "";
-        winterRow.style.fontWeight = "normal";
-        summerRow.style.fontWeight = "normal";
-        inst.innerHTML = `
-        <b>Quick Setup – Shoulder Season</b><br>
-        <div class="step">Try <b>Winter</b> settings if mornings are cold or condensation appears.</div>
-        <div class="step">Try <b>Summer</b> settings if home is stuffy or too warm.</div>
-        <div class="step">Adjust <b>Fan Speed</b> and <b>Set Temperature</b> as needed.</div>
-        <div class="step">Fine-tune for comfort!</div>
-        `;
-      }
-    }
-    updateUI();
-  </script>
+<main class="wrap">
+<section class="card">
+<h2>Choose your season</h2>
+<div class="seasons">
+<button data-season="winter">❄ Winter</button>
+<button data-season="summer">☀ Summer</button>
+<button data-season="shoulder">◐ Shoulder</button>
+</div>
+<p class="note" id="seasonNote"></p>
+</section>
+
+<section class="card">
+<div class="head"><span id="count"></span><span id="percent"></span></div>
+<div class="track"><span id="progress"></span></div>
+<span class="tag" id="tag"></span>
+<h2 class="title" id="stepTitle"></h2>
+<p class="instruction" id="instruction"></p>
+
+<div class="device">
+<div class="screen" id="screen"></div>
+<div class="controls">
+<button class="key" id="menuKey">MENU</button>
+<button class="key" id="okKey">OK</button>
+<div class="rightkeys">
+<button class="key" id="upKey">▲<small>UP</small></button>
+<button class="key" id="downKey">▼<small>DOWN</small></button>
+</div>
+</div>
+</div>
+
+<div class="call" id="action"></div>
+<div class="target" id="target"></div>
+<div class="nav">
+<button id="back">← Back</button>
+<button id="next">Next step →</button>
+</div>
+<p class="fine">Illustrated controller screens are recreated from your supplied references. Orange highlighting identifies the button to press.</p>
+</section>
+
+<section class="card">
+<h2>Seasonal target summary</h2>
+<div class="summary" id="summary"></div>
+<p class="fine">Guide recommendations only. Follow system-specific installer settings where applicable.</p>
+</section>
+</main>
+
+<script>
+const settings={
+ winter:{
+  fan:"3–4 bars · +30–40%",
+  retention:"OFF (standard)",
+  recovery:"ON · 7 segments (standard)",
+  sensitivity:"Hi (standard)",
+  time:"Instant (standard)",
+  temp:"23.0°C"
+ },
+ summer:{
+  fan:"2–3 bars · +20–30%",
+  retention:"OFF (standard)",
+  recovery:"ON · 7 segments (standard)",
+  sensitivity:"Hi (standard)",
+  time:"Instant (standard)",
+  temp:"18.0°C"
+ },
+ shoulder:{
+  fan:"3–4 bars (+30–40%) if cold or condensation; 2–3 bars (+20–30%) if warm or stuffy",
+  retention:"OFF (standard)",
+  recovery:"ON · 7 segments (standard)",
+  sensitivity:"Hi (standard)",
+  time:"Instant (standard)",
+  temp:"21.0°C (year-round example)"
+ }
+};
+
+const steps=[
+{title:"Open the main menu",tag:"HOME SCREEN",desc:"From the normal home display, press MENU once to open the Control Panel.",screen:"home",key:"menu",action:"Press MENU once.",target:"The Control Panel menu opens."},
+{title:"Choose Fan Settings",tag:"CONTROL PANEL",desc:"Fan Settings is the first highlighted option in the Control Panel list. Press OK.",screen:"control",key:"ok",action:"Press OK.",target:"Fan Settings"},
+{title:"Choose Fan Control",tag:"FAN SETTINGS",desc:"Fan Boost appears first. Fan Control is directly below it. Press DOWN once, then OK.",screen:"fanSettings",key:"down",action:"Press DOWN once, then OK.",target:"Fan Control"},
+{title:"Select Fan Speed",tag:"FAN CONTROL",desc:"The Fan Control list contains Fan Speed, Heat Retention and Heat Recovery. Select Fan Speed.",screen:"fanControl",key:"ok",action:"Press OK on Fan Speed.",target:"Fan Speed"},
+{title:"Adjust Fan Speed",tag:"FAN SPEED",desc:"Use the seasonal bar target below. Each bar represents 10%. Use UP or DOWN to reach the recommended range, then press OK.",screen:"fanSpeed",key:"updown",action:"Use UP / DOWN to set the fan speed, then press OK.",target:""},
+{title:"Select Heat Retention",tag:"FAN CONTROL",desc:"Return to Fan Control. Move DOWN once to Heat Retention and press OK.",screen:"fanControlRetention",key:"down",action:"Press DOWN once, then OK.",target:"Heat Retention"},
+{title:"Set Heat Retention",tag:"HEAT RETENTION",desc:"Heat Retention reduces the fan speed in cold conditions when supply air is cooler than the air inside the home. Its standard setting is OFF.",screen:"retention",key:"updown",action:"Leave OFF unless the system is making the home feel cold. If changing it, adjust one segment at a time and assess the result.",target:"Recommended starting point: OFF."},
+{title:"Select Heat Recovery",tag:"FAN CONTROL",desc:"Return to Fan Control. Move DOWN to Heat Recovery and press OK.",screen:"fanControlRecovery",key:"down",action:"Move DOWN to Heat Recovery, then press OK.",target:"Heat Recovery"},
+{title:"Set Heat Recovery",tag:"HEAT RECOVERY",desc:"Heat Recovery automatically increases fan speed when heat is available in the ceiling and the home is below its set temperature.",screen:"recovery",key:"updown",action:"Check the setting and use UP / DOWN if adjustment is required, then OK.",target:"DVS standard setting: ON · 7 segments. This is not a summer OFF setting."},
+{title:"Open Humidity Settings",tag:"CONTROL PANEL",desc:"Press MENU to return to Control Panel. Hum. Settings is directly below Fan Settings. Move DOWN once and press OK.",screen:"controlHumidity",key:"down",action:"Press MENU to return, DOWN once to Hum. Settings, then OK.",target:"Hum. Settings"},
+{title:"Choose Sensitivity",tag:"HUMIDITY CONTROL",desc:"Sensitivity is the first option in the Humidity Control menu. Press OK.",screen:"humidityControl",key:"ok",action:"Press OK on Sensitivity.",target:"Sensitivity"},
+{title:"Set Humidity Sensitivity",tag:"HUMIDITY SENSITIVITY",desc:"Choose Off, Low, Medium, High or Very High using UP and DOWN. Press OK to confirm.",screen:"sensitivity",key:"updown",action:"Select Hi, then press OK.",target:"DVS standard setting: Hi. The manual does not prescribe a different summer setting."},
+{title:"Set Humidity Time",tag:"HUMIDITY CONTROL",desc:"Return to Humidity Control. Move DOWN to Time and press OK. Choose the delay and confirm.",screen:"humidityTime",key:"down",action:"Press MENU to return, DOWN to Time, then OK. Select Instant and confirm.",target:"DVS standard setting: Instant. Other options are 15, 30, 45 and 60 minutes."}
+];
+
+let season="winter",step=0;
+const el=id=>document.getElementById(id);
+
+function nzSeason(){
+ const month=Number(new Intl.DateTimeFormat("en-NZ",{
+  timeZone:"Pacific/Auckland",month:"numeric"
+ }).format(new Date()));
+ if(month>=6&&month<=8)return "winter";
+ if(month===12||month<=2)return "summer";
+ return "shoulder";
+}
+
+function line(text,selected=false){
+ return `<div class="menu-line ${selected?"selected":""}">${text}</div>`;
+}
+function menu(title,items,selected=0){
+ return `<div class="screen-title">${title}</div>${items.map((x,i)=>line(x,i===selected)).join("")}`;
+}
+
+function screenMarkup(type){
+ const v=settings[season];
+
+ if(type==="home")return `<div class="home">
+ <div class="home-top"><span>21:00</span><span>◔ Wi-Fi</span></div>
+ <svg class="house" viewBox="0 0 240 155" aria-label="Recreated DVS home screen">
+ <text x="12" y="25" font-size="20" fill="#152e7c">⚙</text>
+ <circle cx="215" cy="22" r="15" fill="none" stroke="#172c8b" stroke-width="3"/>
+ <path d="M202 22 Q215 4 228 22 M207 27 Q215 16 223 27" fill="none" stroke="#172c8b" stroke-width="3"/>
+ <path d="M28 70 L120 8 L212 70 L204 70 L204 142 L36 142 L36 70Z" fill="none" stroke="#3154b8" stroke-width="4"/>
+ <path d="M45 75H195" stroke="#3154b8" stroke-width="4"/>
+ <text x="120" y="67" text-anchor="middle" font-size="43" fill="#233c91">21°</text>
+ <text x="120" y="128" text-anchor="middle" font-size="40" fill="#233c91">23°</text>
+ </svg>
+ <div class="home-bottom"><span class="humidity">💧</span><span>House</span><span class="settemp">${v.temp.replace("°C","")}</span></div>
+ <div class="status">System timer ON</div></div>`;
+
+ if(type==="control")return menu("Control Panel",["Fan Settings","Hum. Settings","System","Utilities"],0);
+ if(type==="controlHumidity")return menu("Control Panel",["Fan Settings","Hum. Settings","System","Utilities"],1);
+ if(type==="fanSettings")return menu("Fan Settings",["Fan Boost","Fan Control"],0);
+ if(type==="fanControl")return menu("Fan Control ⚙",["Fan Speed","Heat Retention","Heat Recovery"],0);
+ if(type==="fanControlRetention")return menu("Fan Control ⚙",["Fan Speed","Heat Retention","Heat Recovery"],1);
+ if(type==="fanControlRecovery")return menu("Fan Control ⚙",["Fan Speed","Heat Retention","Heat Recovery"],2);
+ if(type==="humidityControl")return menu("Humidity Control",["Sensitivity","Time"],0);
+ if(type==="humidityTime")return `<div class="screen-title">Humidity Time</div>
+ ${["Low · 60 min","Medium · 45 min","High · 30 min","Very High · 15 min","Instant"].map((x,i)=>line(x,i===4)).join("")}`;
+ if(type==="sensitivity")return menu("Humidity Sens.",["Off","Low","Medium","High","Very High"],3);
+
+ const data={
+  fanSpeed:["Fan Speed",0],
+  retention:["Heat Retention",0],
+  recovery:["Heat Recovery",100]
+ }[type];
+
+ if(data){
+  let label,fill,note;
+  if(type==="fanSpeed"){
+   if(season==="winter"){
+    label="+30–40%";
+    fill=40;
+    note="3–4 bars · Set between +30% and +40%.";
+   }else if(season==="summer"){
+    label="+20–30%";
+    fill=30;
+    note="2–3 bars · Set between +20% and +30%.";
+   }else{
+    label="+20–40%";
+    fill=30;
+    note="2–3 bars (+20–30%) when warm/stuffy; 3–4 bars (+30–40%) when cold or condensation is present.";
+   }
+  }else if(type==="retention"){
+   label="0%";
+   fill=0;
+   note="OFF · DVS standard setting";
+  }else{
+   label="+100%";
+   fill=100;
+   note="ON · 7 segments · DVS standard setting";
+  }
+  return `<div class="screen-title">${data[0]}</div>
+  <div class="adjust">
+   <div class="gear">⚙</div>
+   <div class="bar"><span style="width:${fill}%"></span></div>
+   <div class="value">${label}</div>
+   <div class="adjust-note">${note}</div>
+  </div>`;
+ }
+
+ return "";
+}
+
+function summary(){
+ const v=settings[season];
+ el("summary").innerHTML=`
+ <p><b>Fan speed:</b> ${v.fan}</p>
+ <p><b>Heat retention:</b> ${v.retention}</p>
+ <p><b>Heat recovery:</b> ${v.recovery}</p>
+ <p><b>Humidity sensitivity:</b> ${v.sensitivity}</p>
+ <p><b>Humidity time:</b> ${v.time}</p>
+ <p><b>Set temperature:</b> ${v.temp}</p>`;
+}
+
+function draw(){
+ const s=steps[step],pct=Math.round((step+1)/steps.length*100);
+ el("count").textContent=`Step ${step+1} of ${steps.length}`;
+ el("percent").textContent=pct+"%";
+ el("progress").style.width=pct+"%";
+ el("tag").textContent=s.tag;
+ el("stepTitle").textContent=s.title;
+ el("instruction").textContent=s.desc;
+ el("screen").innerHTML=screenMarkup(s.screen);
+
+ ["menu","ok","up","down"].forEach(k=>el(k+"Key").classList.remove("active"));
+ if(s.key==="updown"){
+  el("upKey").classList.add("active");
+  el("downKey").classList.add("active");
+ }else if(s.key==="down"){
+  el("downKey").classList.add("active");
+ }else{
+  el(s.key+"Key").classList.add("active");
+ }
+
+ el("action").textContent=s.action;
+ el("target").textContent=s.target||"Recommended target: "+settings[season].fan+".";
+ el("back").disabled=step===0;
+ el("next").textContent=step===steps.length-1?"Start again ↻":"Next step →";
+ summary();
+}
+
+function selectSeason(s){
+ season=s;
+ document.querySelectorAll("[data-season]").forEach(b=>
+  b.classList.toggle("active",b.dataset.season===s)
+ );
+ el("seasonNote").textContent=s==="shoulder"
+ ?"Shoulder season selected. Use the winter fan range in cold or condensation-prone conditions, and the summer range when warm or stuffy."
+ :s[0].toUpperCase()+s.slice(1)+" settings selected.";
+ draw();
+}
+
+document.querySelectorAll("[data-season]").forEach(b=>
+ b.addEventListener("click",()=>selectSeason(b.dataset.season))
+);
+el("back").onclick=()=>{step=Math.max(0,step-1);draw()};
+el("next").onclick=()=>{step=step===steps.length-1?0:step+1;draw()};
+
+season=nzSeason();
+document.querySelectorAll("[data-season]").forEach(b=>
+ b.classList.toggle("active",b.dataset.season===season)
+);
+el("seasonNote").textContent="Automatically detected for New Zealand using the Pacific/Auckland timezone: "+season+". You can change it above.";
+draw();
+</script>
 </body>
 </html>
